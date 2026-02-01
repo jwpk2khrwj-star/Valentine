@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Just a Question 💌</title>
+
+<!-- WhatsApp / Social Preview -->
+<meta property="og:title" content="Just a Question 🐼💌">
+<meta property="og:description" content="Tap to see something cute">
+<meta property="og:type" content="website">
+
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fce4ec;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  #startBtn {
+    font-size: 20px;
+    padding: 14px 26px;
+    cursor: pointer;
+    border-radius: 8px;
+    border: none;
+  }
+
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    display: none;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .popup {
+    background: white;
+    width: 300px;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    position: relative;
+  }
+
+  .panda {
+    position: absolute;
+    inset: 0;
+    font-size: 120px;
+    opacity: 0.08;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  .popup h2 {
+    font-size: 18px;
+    font-weight: bold;
+    position: relative;
+  }
+
+  .popup button {
+    font-size: 10px;
+    font-family: Arial, sans-serif;
+    margin: 10px;
+    padding: 6px 16px;
+    cursor: pointer;
+  }
+
+  canvas {
+    position: fixed;
+    inset: 0;
+    display: none;
+  }
+</style>
+</head>
+
+<body>
+
+<button id="startBtn">Tap here</button>
+
+<canvas id="fireworks"></canvas>
+
+<!-- Main popup -->
+<div class="overlay" id="mainPopup">
+  <div class="popup">
+    <div class="panda">🐼</div>
+    <h2>Will you be my Valentine?</h2>
+    <button onclick="yesClicked()">Yes</button>
+    <button onclick="noClicked()">No</button>
+  </div>
+</div>
+
+<!-- Confirmation popup -->
+<div class="overlay" id="confirmPopup">
+  <div class="popup">
+    <h2>Are you sure?</h2>
+    <button onclick="confirmYes()">Yes</button>
+    <button onclick="confirmNo()">No</button>
+  </div>
+</div>
+
+<script>
+  const startBtn = document.getElementById("startBtn");
+  const mainPopup = document.getElementById("mainPopup");
+  const confirmPopup = document.getElementById("confirmPopup");
+  const canvas = document.getElementById("fireworks");
+  const ctx = canvas.getContext("2d");
+
+  startBtn.onclick = () => {
+    startBtn.style.display = "none";
+    mainPopup.style.display = "flex";
+  };
+
+  function noClicked() {
+    mainPopup.style.display = "none";
+    confirmPopup.style.display = "flex";
+  }
+
+  function confirmYes() {
+    alert("Try again 😌");
+    confirmPopup.style.display = "none";
+    mainPopup.style.display = "flex";
+  }
+
+  function confirmNo() {
+    confirmPopup.style.display = "none";
+    mainPopup.style.display = "flex";
+  }
+
+  function yesClicked() {
+    mainPopup.style.display = "none";
+    launchFireworks();
+  }
+
+  function launchFireworks() {
+    canvas.style.display = "block";
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particles = [];
+
+    for (let i = 0; i < 160; i++) {
+      particles.push({
+        x: canvas.width / 2,
+        y: canvas.height / 2,
+        vx: (Math.random() - 0.5) * 6,
+        vy: (Math.random() - 0.5) * 6,
+        life: 100
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        ctx.fillStyle = `hsl(${Math.random() * 360},100%,60%)`;
+        ctx.fillRect(p.x, p.y, 3, 3);
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life--;
+      });
+      particles = particles.filter(p => p.life > 0);
+      if (particles.length > 0) requestAnimationFrame(animate);
+    }
+
+    animate();
+  }
+</script>
+
+</body>
+</html>
